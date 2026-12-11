@@ -63,12 +63,6 @@ error with no file or line, the clues to find it.
 | --- | --- |
 | ![The popup of a script error: where, views, last seen, what it means, likely cause, how to fix, the value of the fix, clues to find it, browsers and views per week](screenshots/4-popup-error.png) | ![The popup of a signup form few visitors reach: where, views, what it means, likely cause, how to fix, the value of the fix and views per week](screenshots/5-popup-reach.png) |
 
-**Dark mode and phones:** it follows the system's light or dark setting and works on a phone.
-
-| Dark | Phone |
-| --- | --- |
-| ![The overview in dark mode](screenshots/6-dark.png) | ![The site summary and the problem on a phone](screenshots/7-phone.png) |
-
 ## Privacy and data
 
 - The data is read in your browser with the domain key you type. The key is never stored, not

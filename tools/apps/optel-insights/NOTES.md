@@ -68,6 +68,7 @@ tools/apps/optel-insights/
   icon.svg              the tool's icon (favicon, top bar, Marketplace logo)
   README.md             user guide
   NOTES.md              this file
+  screenshots/          the README's images (see Testing: retake them when the screen changes)
   package.json          "type": "module"
   scripts/
     optel.js            bundles API loader; shared helpers (views, devices, percentiles, priority)
@@ -348,13 +349,15 @@ Checkpoints used: `404`, `missingresource` (source = the file, target = the stat
 ### Design system
 
 - **Experience Workspace's nx2 styles** (`https://da.live/nx2/styles/styles.css`, linked first):
-  Adobe Clean and the Spectrum 2 tokens (`--s2-*`, light and dark through `light-dark()`). Our CSS
-  comes after and sets `color-scheme: light dark`. Follow the Experience Workspace style guide.
+  Adobe Clean and the Spectrum 2 tokens (`--s2-*`). Our CSS comes after and sets
+  `color-scheme: light`. Follow the Experience Workspace style guide.
+- **Light only** (Dec 2026, the owner's decision): no dark theme, as Experience Workspace is light.
+  The nx2 tokens are `light-dark()` pairs; `color-scheme: light` makes them resolve to light, also
+  inside the `sl-` components. Don't add `light-dark()`, `prefers-color-scheme` or a theme switch.
 - **Status colours:** `--good`, `--warn`, `--bad` (fills, dots, borders) and `--good-ink`,
-  `--warn-ink`, `--bad-ink` (text, Spectrum 2 1100 shades, WCAG AA 4.5:1 on their tint and white in
-  both schemes). Grey text no lighter than `--s2-gray-700` on grey backgrounds.
-- **Area colours:** a validated categorical palette (`--area-*`, a light and a dark step each, in a
-  fixed order), never status colours; each area also has a line icon (Speed gauge, Errors warning
+  `--warn-ink`, `--bad-ink` (text, Spectrum 2 1100 shades, WCAG AA 4.5:1 on their tint and on
+  white). Grey text no lighter than `--s2-gray-700` on grey backgrounds.
+- **Area colours:** a validated categorical palette (`--area-*`, in a fixed order), never status colours; each area also has a line icon (Speed gauge, Errors warning
   triangle, 404 pages page with ?, Failing files page with ×, Redirects turning arrow, Clicks and
   reach pointer), so colour never carries identity alone.
 - **Buttons:** `.btn` matches `sl-button` (5px 14px, 18px line, 700 14px, radius 16px, accent
@@ -379,7 +382,8 @@ Checkpoints used: `404`, `missingresource` (source = the file, target = the stat
 - **Removed on purpose:** the health strip; In short; Fix these first; the "N fixes remove X% of
   the impact" line; the audience switch and Author / Developer tags; item numbers; the priority
   colour bar; Download results and Copy summary; the device / page-type comparison table and the
-  "Loading is slowest on Android" note; the dark hero panel; carousel autoplay and pause; Hide
+  "Loading is slowest on Android" note; the dark hero panel; the dark theme (the app followed the
+  system's dark setting until 11 Dec 2026); carousel autoplay and pause; Hide
   filters; the OpTel Explorer line under the title (README only); 6 months and a year in the
   Period menu; the command line.
 - **Names:** "Operational Telemetry" in all text (never RUM in the UI or docs); "OpTel
@@ -433,16 +437,22 @@ How the owner works with agents on this tool:
   it on the inner select); attributes are copied but never removed (clear with
   `aria-invalid="false"`); options move inside (the app reads the period names first). Test the
   fallback by blocking `https://da.live/nx2/public/**`.
-- **Accessibility:** axe-core (WCAG 2.1 AA + best practices) on the form, results and popups,
-  light and dark: clean except Experience Workspace's own accent button in dark (white on
-  `--s2-blue-900`, 3.5:1). Keyboard: carousel arrows on focus, popups with Enter, Esc returns to
+- **Accessibility:** axe-core (WCAG 2.1 AA + best practices) on the form, results and popups:
+  clean. Check that a system set to dark still shows the light app. Keyboard: carousel arrows on focus, popups with Enter, Esc returns to
   the row, tooltips close with Esc. Phone: 375px with no sideways scrolling.
 - **Frames:** to test inside a frame from `localhost` in Chrome, use an http parent page and
   `--disable-features=LocalNetworkAccessChecks`. Inside Experience Workspace the top bar hides
   (`html.in-frame`), and copying falls back from the clipboard to `execCommand`, then to a
   selected text box.
+- **Screenshots** (`screenshots/`, in the user README): the live app on the open data,
+  `emigrationbrewing.com` / `open`, Last 3 months, 1280px wide at 1×:
+  `1-form` (the form filled in), `2-overview` (site summary and gains panel), `3-what-to-fix`
+  (filters and the first rows), `4-popup-error` (the unhandled rejection with its clues),
+  `5-popup-reach` (a form few visitors reach). No dark or phone screenshots (the owner's choice).
+  Hide the top bar (`.app-bar`) before taking them; keep each under ~120 KB;
+  only open or made-up data.
 - **Browsers:** Chrome, Safari and Firefox checked by the owner (Dec 2026). Needs Safari 17.5+
-  and Firefox 130+ (`light-dark()`, exclusive `<details name>`, module workers with a fallback,
+  and Firefox 130+ (`light-dark()` in the nx2 tokens, exclusive `<details name>`, module workers with a fallback,
   form-associated custom elements).
 
 ## 9. Limits of the data
