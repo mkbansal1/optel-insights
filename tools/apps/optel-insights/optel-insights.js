@@ -20,17 +20,17 @@
  * every module on it and ranks what to fix. Stateless: no deep links, nothing stored, nothing
  * read from or written to the site.
  */
-import createEngine from './engine.js';
-import { DEFAULT_RULES, parseRules, DEVICES } from './segments.js';
-import { missingPrompt, statusInfo } from './not-found.js';
-import { format } from './speed.js';
+import createEngine from './scripts/engine.js';
+import { DEFAULT_RULES, parseRules, DEVICES } from './scripts/segments.js';
+import { missingPrompt, statusInfo } from './scripts/not-found.js';
+import { format } from './scripts/speed.js';
 import {
   rank, opportunityPrompt, codePrompt, leverage,
-} from './opportunities.js';
-import buildInsights, { AREAS } from './insights.js';
-import { blockPrompt } from './block-health.js';
-import insightDetail from './detail.js';
-import valueOf, { areaGains } from './value.js';
+} from './scripts/opportunities.js';
+import buildInsights, { AREAS } from './scripts/insights.js';
+import { blockPrompt } from './scripts/block-health.js';
+import insightDetail from './scripts/detail.js';
+import valueOf, { areaGains } from './scripts/value.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -656,7 +656,7 @@ function show(r, { keep = false } = {}) {
 // where module workers aren't available
 function engineClient() {
   try {
-    const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+    const worker = new Worker(new URL('./scripts/worker.js', import.meta.url), { type: 'module' });
     let n = 0;
     const pending = new Map();
     worker.onmessage = ({ data }) => {

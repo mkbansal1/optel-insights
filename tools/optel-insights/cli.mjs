@@ -22,11 +22,11 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadBundles } from '../apps/optel-insights/optel.js';
+import { loadBundles } from '../apps/optel-insights/scripts/optel.js';
 import {
   analyze, rank, reportMarkdown, leverage,
-} from '../apps/optel-insights/opportunities.js';
-import { executiveSummary, summaryMarkdown } from '../apps/optel-insights/summary.js';
+} from '../apps/optel-insights/scripts/opportunities.js';
+import { executiveSummary, summaryMarkdown } from '../apps/optel-insights/scripts/summary.js';
 
 const args = process.argv.slice(2);
 const VALUED = ['--optel-file', '--rum-file', '--days', '--domain', '--out'];

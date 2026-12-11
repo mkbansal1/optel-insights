@@ -498,7 +498,7 @@ Options: `--domain` (as Operational Telemetry records it, if it differs), `--opt
 
 | File | What it is |
 | --- | --- |
-| `../apps/optel-insights/optel-insights.html`, `.js`, `.css`, `icon.svg`, `README.md` | The Experience Workspace app (on Experience Workspace's shared nx2 styles), its icon and its user README; the modules below are in that folder too. |
+| `../apps/optel-insights/optel-insights.html`, `.js`, `.css`, `icon.svg`, `README.md` | The Experience Workspace app (on Experience Workspace's shared nx2 styles), its icon and its user README. The page's own script, `optel-insights.js`, stays next to the page; the modules below are in its `scripts/` folder (`../apps/optel-insights/scripts/`). |
 | `engine.js`, `worker.js` | Loads the data once, tags segments, analyses any segment; in a Web Worker. |
 | `optel.js` | Loading the Operational Telemetry bundles; shared helpers (page views, devices, percentiles, priority). |
 | `segments.js` | Device, page type (rules) and locale of each page view; segment counts and comparison. |
