@@ -68,6 +68,7 @@ tools/apps/optel-insights/
   icon.svg              the tool's icon (favicon, top bar, Marketplace logo)
   README.md             user guide
   NOTES.md              this file
+  screenshots/          the README's images (see Testing: retake them when the screen changes)
   package.json          "type": "module"
   scripts/
     optel.js            bundles API loader; shared helpers (views, devices, percentiles, priority)
@@ -441,6 +442,13 @@ How the owner works with agents on this tool:
   `--disable-features=LocalNetworkAccessChecks`. Inside Experience Workspace the top bar hides
   (`html.in-frame`), and copying falls back from the clipboard to `execCommand`, then to a
   selected text box.
+- **Screenshots** (`screenshots/`, in the user README): the live app on the open data,
+  `emigrationbrewing.com` / `open`, Last 3 months, light, 1280px wide at 1× (the phone 390px):
+  `1-form` (the form filled in), `2-overview` (site summary and gains panel), `3-what-to-fix`
+  (filters and the first rows), `4-popup-error` (the unhandled rejection with its clues),
+  `5-popup-reach` (a form few visitors reach), `6-dark` (the overview, dark), `7-phone` (the top
+  of the results). Hide the top bar (`.app-bar`) before taking them; keep each under ~120 KB;
+  only open or made-up data.
 - **Browsers:** Chrome, Safari and Firefox checked by the owner (Dec 2026). Needs Safari 17.5+
   and Firefox 130+ (`light-dark()`, exclusive `<details name>`, module workers with a fallback,
   form-associated custom elements).
