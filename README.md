@@ -1,34 +1,50 @@
-# Your Project's Title...
-Your project's description...
+# OpTel Insights
 
-## Environments
-- Preview: https://main--optel-insights--mkbansal1.aem.page/
-- Live: https://main--optel-insights--mkbansal1.aem.live/
+Analyze site telemetry, surface key insights, grow conversion.
 
-## Documentation
+OpTel Insights reads an AEM Edge Delivery Services site's Operational Telemetry (the sampled,
+privacy-first data every Edge Delivery site collects from real visits) and turns it into one
+briefing: what hurts visitors, what to fix first, and what each fix is worth. Each finding comes
+with a fix prompt for a coding agent, or an **Ask Coworker** prompt for authors.
 
-Before using the aem-boilerplate, we recommend you to go through the documentation on https://www.aem.live/docs/ and more specifically:
-1. [Developer Tutorial](https://www.aem.live/developer/tutorial)
-2. [The Anatomy of a Project](https://www.aem.live/developer/anatomy-of-a-project)
-3. [Web Performance](https://www.aem.live/developer/keeping-it-100)
-4. [Markup, Sections, Blocks, and Auto Blocking](https://www.aem.live/developer/markup-sections-blocks)
+## Open it
 
-## Installation
+- In Experience Workspace: https://da.live/app/mkbansal1/optel-insights/tools/apps/optel-insights/optel-insights
+- On its own: https://main--optel-insights--mkbansal1.aem.live/tools/apps/optel-insights/optel-insights.html
+
+Type the site's live domain, its domain key (the same one you use in
+[OpTel Explorer](https://www.aem.live/docs/optel-explorer)) and a period. Try it with
+`emigrationbrewing.com` and the key `open`: that site's data is open to everyone.
+
+## What's here
+
+| Folder | What it is |
+| --- | --- |
+| [`tools/apps/optel-insights`](tools/apps/optel-insights/README.md) | The app (no build step, no dependencies): what users read is in its README. |
+| [`tools/optel-insights`](tools/optel-insights/README.md) | The developer documentation, the command line (`cli.mjs`) and the Coworker skill (`SKILL.md`). Not served. |
+
+The rest is the [AEM boilerplate](https://github.com/adobe/aem-boilerplate) that serves the app.
+
+## Privacy
+
+The data is read in the browser with the domain key you type; the key is never stored. Nothing is
+written to the site or to Experience Workspace, and nothing is read from the site itself.
+
+## Develop
 
 ```sh
 npm i
-```
-
-## Linting
-
-```sh
+npx -y @adobe/aem-cli up --no-open   # http://localhost:3000/tools/apps/optel-insights/optel-insights.html
 npm run lint
 ```
 
-## Local development
+The command line (Node 18+, no install):
 
-1. Create a new repository based on the `aem-boilerplate` template
-1. Add the [AEM Code Sync GitHub App](https://github.com/apps/aem-code-sync) to the repository
-1. Install the [AEM CLI](https://github.com/adobe/helix-cli): `npm install -g @adobe/aem-cli`
-1. Start AEM Proxy: `aem up` (opens your browser at `http://localhost:3000`)
-1. Open the `optel-insights` directory in your favorite IDE and start coding :)
+```sh
+node tools/optel-insights/cli.mjs https://emigrationbrewing.com --open
+OPTEL_DOMAIN_KEY=… node tools/optel-insights/cli.mjs https://www.example.com
+```
+
+## Licence
+
+Apache License 2.0, see [LICENSE](LICENSE).
