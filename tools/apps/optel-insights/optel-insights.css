@@ -15,48 +15,49 @@
  */
 
 /* OpTel Insights: the app's styles, on Experience Workspace's shared styles (nx2: Adobe Clean and
-   the Spectrum 2 tokens), flat sections on white. color-scheme follows the visitor's setting. */
+   the Spectrum 2 tokens), flat sections on white. Light only, as Experience Workspace is (Dec 2026,
+   the owner's decision): no dark theme. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Spectrum 2 (--s2-…) and Adobe Clean come from Experience Workspace's shared styles (nx2) */
 
   /* the Importer's summary cards */
-  --card-teal: light-dark(rgb(169 237 216), rgb(20 82 66));
-  --card-red: light-dark(rgb(255 214 209), rgb(102 36 28));
-  --card-orange: light-dark(rgb(255 218 158), rgb(96 62 10));
-  --card-green: light-dark(rgb(173 238 197), rgb(20 84 50));
-  --card-blue: light-dark(rgb(203 226 254), rgb(28 52 100));
+  --card-teal: rgb(169 237 216);
+  --card-red: rgb(255 214 209);
+  --card-orange: rgb(255 218 158);
+  --card-green: rgb(173 238 197);
+  --card-blue: rgb(203 226 254);
 
   /* tones for results: text on a light tint */
   --good: var(--s2-green-900);
-  --good-bg: light-dark(rgb(227 247 236), rgb(20 60 40));
+  --good-bg: rgb(227 247 236);
   --warn: var(--s2-orange-900);
-  --warn-bg: light-dark(rgb(255 240 214), rgb(70 44 10));
+  --warn-bg: rgb(255 240 214);
   --bad: var(--s2-red-900);
-  --bad-bg: light-dark(rgb(255 235 232), rgb(80 30 24));
+  --bad-bg: rgb(255 235 232);
 
-  /* the same tones for text, dark enough on their tint and on white (WCAG AA, 4.5:1, in both
-     schemes); the plain tones stay for bars, dots and borders */
+  /* the same tones for text, dark enough on their tint and on white (WCAG AA, 4.5:1); the plain
+     tones stay for bars, dots and borders */
   --good-ink: var(--s2-green-1100);
   --warn-ink: var(--s2-orange-1100);
   --bad-ink: var(--s2-red-1100);
   --info: var(--s2-blue-900);
-  --info-bg: light-dark(rgb(235 242 255), rgb(26 40 80));
+  --info-bg: rgb(235 242 255);
   --font: adobe-clean, "Trebuchet MS", sans-serif;
   --mono: "Source Code Pro", ui-monospace, menlo, consolas, monospace;
   --ai: linear-gradient(90deg, #eb1000, #9e47ff, #3b63fb);
 
   /* the impact areas: a validated categorical palette, in a fixed order (dataviz reference) */
-  --area-speed: light-dark(#2a78d6, #3987e5);
-  --area-errors: light-dark(#eb6834, #d95926);
-  --area-missing: light-dark(#1baf7a, #199e70);
-  --area-files: light-dark(#eda100, #c98500);
-  --area-redirects: light-dark(#e87ba4, #d55181);
-  --area-clicks: light-dark(#008300, #0ca30c);
+  --area-speed: #2a78d6;
+  --area-errors: #eb6834;
+  --area-missing: #1baf7a;
+  --area-files: #eda100;
+  --area-redirects: #e87ba4;
+  --area-clicks: #008300;
 
   /* the quick search's matches */
-  --mark-bg: light-dark(rgb(255 232 140), rgb(110 88 10));
+  --mark-bg: rgb(255 232 140);
 }
 
 body {
@@ -1908,7 +1909,7 @@ html:has(dialog[open]) { overflow: hidden; }
   min-width: 0;
   padding: 14px 0 16px;
   border-radius: 14px;
-  background: linear-gradient(135deg, light-dark(rgb(243 239 255), rgb(38 33 58)), light-dark(rgb(233 241 255), rgb(26 34 58)));
+  background: linear-gradient(135deg, rgb(243 239 255), rgb(233 241 255));
 }
 
 .gains-by-head {
