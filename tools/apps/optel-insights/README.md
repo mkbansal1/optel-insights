@@ -6,6 +6,8 @@ OpTel Insights reads a site's Operational Telemetry (the sampled, privacy-first 
 Delivery Services site collects from real visits) and turns it into one briefing: what hurts
 visitors, what to fix first, and what each fix is worth.
 
+![OpTel Insights: the site's key numbers, the share of visits with a problem, what fixing them is worth, and where fixing helps most](screenshots/2-overview.png)
+
 ## Open it
 
 In Experience Workspace: **https://da.live/app/mkbansal1/optel-insights/tools/apps/optel-insights/optel-insights**
@@ -39,6 +41,33 @@ share. **Open in OpTel Explorer** (top right) opens it on the domain, period and
   worth, when it was last seen, views per day, and the pages, sources or blocks behind it.
 - **Next steps:** a fix prompt for a coding agent, or an **Ask Coworker** prompt for authors
   (e.g. to find the page a missing address should redirect to), copied for you to paste.
+
+## Screenshots
+
+All on the open demo data of `emigrationbrewing.com`, the last 3 months.
+
+**The form:** the domain, its domain key and a period.
+
+![The form: Domain, Domain key, Period and Find opportunities](screenshots/1-form.png)
+
+**What to fix:** one row per root cause, by priority, with the filters on the left and a quick
+search.
+
+![What to fix: the filters panel and the list of issues with their impact area, priority and visits affected](screenshots/3-what-to-fix.png)
+
+**The details of an issue:** where, what it means, the likely cause, how to fix it, what the fix
+is worth and the views over time, with a fix prompt for a coding agent or **Ask Coworker**. For an
+error with no file or line, the clues to find it.
+
+| An error, with the clues to find it | A form few visitors reach |
+| --- | --- |
+| ![The popup of a script error: where, views, last seen, what it means, likely cause, how to fix, the value of the fix, clues to find it, browsers and views per week](screenshots/4-popup-error.png) | ![The popup of a signup form few visitors reach: where, views, what it means, likely cause, how to fix, the value of the fix and views per week](screenshots/5-popup-reach.png) |
+
+**Dark mode and phones:** it follows the system's light or dark setting and works on a phone.
+
+| Dark | Phone |
+| --- | --- |
+| ![The overview in dark mode](screenshots/6-dark.png) | ![The site summary and the problem on a phone](screenshots/7-phone.png) |
 
 ## Privacy and data
 
