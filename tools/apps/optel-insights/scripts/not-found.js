@@ -20,7 +20,7 @@
  * Nothing else is read: no query index, sitemap or redirects sheet (they may not exist, may be
  * out of reach of the browser, and a matched destination is a guess). Finding the page a missing
  * address should lead to is left to Coworker, which can read the site's pages. Plain JavaScript,
- * no dependencies: runs in Node 18+ (cli.mjs) and the browser.
+ * no dependencies: runs in the browser, on the page or in the Web Worker.
  */
 
 // requests from scanners and bots looking for weaknesses: never redirect these

@@ -21,7 +21,7 @@ Type the site's live domain, its domain key (the same one you use in
 | Folder | What it is |
 | --- | --- |
 | [`tools/apps/optel-insights`](tools/apps/optel-insights/README.md) | The app (no build step, no dependencies): what users read is in its README; the design notes (decisions, history, what's open) in [`NOTES.md`](tools/apps/optel-insights/NOTES.md). |
-| [`tools/optel-insights`](tools/optel-insights/README.md) | The developer documentation, the command line (`cli.mjs`) and the Coworker skill (`SKILL.md`). Not served. |
+| [`tools/optel-insights`](tools/optel-insights/README.md) | The developer documentation and the Coworker skill (`SKILL.md`). Not served. |
 
 The rest is the [AEM boilerplate](https://github.com/adobe/aem-boilerplate) that serves the app.
 
@@ -36,13 +36,6 @@ written to the site or to Experience Workspace, and nothing is read from the sit
 npm i
 npx -y @adobe/aem-cli up --no-open   # http://localhost:3000/tools/apps/optel-insights/optel-insights.html
 npm run lint
-```
-
-The command line (Node 18+, no install):
-
-```sh
-node tools/optel-insights/cli.mjs https://emigrationbrewing.com --open
-OPTEL_DOMAIN_KEY=… node tools/optel-insights/cli.mjs https://www.example.com
 ```
 
 ## Licence

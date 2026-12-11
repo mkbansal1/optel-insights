@@ -20,3 +20,7 @@ Edge Delivery Services. Read a block first. Omissions are in the repo or known.
 - A PR without a `{branch}--optel-insights--mkbansal1.aem.page/{path}` link is rejected.
 - All committed files are served. Use `.hlxignore`.
 - Skills: `/plugin marketplace add adobe/skills`, then `aem-edge-delivery-services` (23 skills). For docs, search `site:www.aem.live <terms>`.
+
+## OpTel Insights
+- This repository serves one app: OpTel Insights, `tools/apps/optel-insights/`.
+- Read `tools/apps/optel-insights/NOTES.md` before changing it: what the tool is, how it works, its business rules, the owner's decisions and way of working. Update it in the same PR as any change.

@@ -1,41 +1,33 @@
 ---
 name: optel-insights
-description: Explain OpTel Insights results from an Edge Delivery site's Operational Telemetry data and draft the fixes - missing pages and redirects, broken files, block reach and dead clicks, slow pages (LCP, CLS, INP), redirect costs and JavaScript errors. Use when someone shares an OpTel Insights summary, an "Ask Coworker" prompt from it, or asks what to fix first based on Operational Telemetry.
+description: Explain OpTel Insights findings from an Edge Delivery site's Operational Telemetry data and draft the fixes - missing pages and redirects, broken files, block reach and dead clicks, slow pages (LCP, CLS, INP), redirect costs and JavaScript errors. Use when someone shares an "Ask Coworker" or fix prompt copied from OpTel Insights, or asks what to fix first based on Operational Telemetry.
 ---
 
 # OpTel Insights: from Operational Telemetry data to fixes
 
-OpTel Insights (`tools/apps/optel-insights`) read an AEM Edge Delivery site's Operational Telemetry
-data (sampled page views, each standing for ~100 views), ran its modules and ranked
-opportunities by the views affected and how much they hurt. **The numbers are the source of
+OpTel Insights (`tools/apps/optel-insights`) reads an AEM Edge Delivery site's Operational
+Telemetry data (sampled page views, each standing for ~100 views) and ranks what to fix by the
+views affected and how much it hurts. **The numbers are the source of
 truth; your job is to explain, prioritise and draft the fix.**
 
 ## Input
 
-- One opportunity's prompt from **Ask Coworker** (title, detail, evidence, suggested fix), or one
-  missing URL's prompt from the 404s tab (the URL, its referrers, the candidate pages).
-- Or the whole result from the command line (`<host>.md`, or `<host>.json`: `opportunities[]`,
-  `speed`, `redirects`, `errors`, `broken`, `rescue.proposals[]`).
+A prompt copied from the app (Experience Workspace, OpTel Insights), one finding at a time:
 
-## What the result contains
+- **Ask Coworker** (content findings: missing pages, redirects, blocks few visitors reach, a first
+  block nobody clicks, third-party settings): the site and period, the finding's title and detail,
+  its evidence and the suggested fix. For a **missing page**: the address, its views, where
+  visitors came from (this site, a search engine, another site, direct) and the site's pages that
+  link to it.
+- **Copy fix prompt** (code findings: JavaScript errors, speed, dead clicks, the site's own files):
+  written for a coding agent in the site's repository, with the message, location (or "no file or
+  line recorded" and the clues: when in the visit, files that failed in the same visits, blocks
+  those visits had), likely cause, browsers, pages and dates. For a block, all its problems across
+  its pages.
 
-- `opportunities[]`: the findings, ordered High → Medium → Low, then by impact.
-- `leverage.picks[]`: the fewest fixes that remove the most impact (each
-  `index` points into `opportunities`, with its `gain` and the `cumulative` share). Start from these.
-- Errors are **clusters**: one root cause with its `variants` (browser wordings, places). Treat a
-  cluster as one problem; mention the variants only to show the evidence.
-- `filter` / `segments`: the segment shown (device, page type, locale) and the comparison between
-  devices and between page types. Say when a result is for one segment only, and use the comparison (e.g. "product pages
-  load in 4.8 s vs 2.4 s elsewhere") to locate a problem.
-
-- The Markdown starts with **In short**: the dashboard's executive summary (speed, what to fix
-  first, thin data). Build your answer on it; don't
-  contradict its numbers.
-- `blockHealth[]`: per EDS block across pages, worst first: `issues` (in words), its `share` of the
-  site's slow loading (`lcp`, when it holds the largest element), layout shift (`cls`) and slow
-  interactions (`inp`), `errors` from its code (with message and line) and `deadClicks`. When one
-  block is behind much of a problem, say so and propose one fix in `blocks/<name>/` for a developer
-  rather than page by page.
+The numbers come from sampled data (each sample stands for about 100 views): the prompt gives
+views, samples and dates. Errors are **clusters**: one root cause with its browser wordings and
+places; treat a cluster as one problem.
 
 ## How to answer
 
