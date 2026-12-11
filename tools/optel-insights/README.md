@@ -19,7 +19,8 @@ business rules, way of working) are in [NOTES.md](../apps/optel-insights/NOTES.m
 [Hosting](#hosting).
 
 The app is styled like the Experience Workspace apps (e.g. the Importer): Adobe Clean (loaded from
-da.live), Spectrum 2 colours, light and dark.
+da.live), Spectrum 2 colours, light only (no dark theme, as Experience Workspace: Dec 2026, the
+portal owner's decision).
 
 **Designed as a briefing** (Dec 2026, at the portal owner's request: "too much information, hard to
 follow"): one page with the site's health, a short ranked list of **what to fix** (root causes, in
@@ -52,8 +53,7 @@ bar shows where the impact is and filters the list.
    summary opens it again.
    - **Experience Workspace's components** (Dec 2026): the fields and the button are `sl-input`,
      `sl-select` and `sl-button` from `https://da.live/nx2/public/sl/components.js`, as in the
-     other aem-apps (their own look: 32px fields, the accent button; light and dark through the
-     nx2 tokens). The page-type rules dialog's buttons are `sl-button` too. The popups' buttons stay
+     other aem-apps (their own look: 32px fields, the accent button, on the nx2 tokens). The page-type rules dialog's buttons are `sl-button` too. The popups' buttons stay
      the app's own (the same look; they need the "Copied" state and the AI border, which
      `sl-button` can't show). If the components don't load within 6 s (blocked, offline), the same
      fields are made in plain HTML (`nativeFields()`), so the form always works. The select's
@@ -114,7 +114,7 @@ bar shows where the impact is and filters the list.
    tiles, the filters panel and the list tags: a gauge (Speed), a warning triangle (Errors), a page
    with a question mark (404 pages), a page with a cross (Failing files), a turning arrow
    (Redirects), a pointer (Clicks and reach). The area colours (tags, icons, the filters panel) are
-   a validated categorical palette in a fixed order, a light and a dark step each; every icon sits
+   a validated categorical palette in a fixed order; every icon sits
    beside the area's name, so colour never carries identity alone.
 6. **The filters panel** on the left (sticky, under the bar at the top once it shows; above the list on phones; always shown: the Hide
    filters button was removed at the portal owner's request, Dec 2026), a card with its header
@@ -558,10 +558,9 @@ Each feature was tested in a browser (desktop and phone) with:
 - production readiness (Dec 2026): every form and data error (empty fields, not a domain, a wrong
   key, an unknown domain, an aem.page address) and where the focus goes; the form with
   Experience Workspace's components blocked (the plain fields); axe-core (WCAG 2.1 AA and best
-  practices) on the form, the results and the popups, light and dark (fixed: status text in the
+  practices) on the form, the results and the popups (fixed: status text in the
   darker `--good-ink` / `--warn-ink` / `--bad-ink`, Spectrum 2's 1100 shades, grey labels in
-  `--s2-gray-700`, the popup body focusable for keyboard scrolling): no issues except the
-  accent button's white text in dark (3.5:1, Experience Workspace's own component); keyboard
+  `--s2-gray-700`, the popup body focusable for keyboard scrolling): no issues; keyboard
   (carousel arrows on focus, popups opened with Enter, Esc returns to the row, tooltips); a 375px
   phone (no sideways scrolling); three months of the open data (seconds). Chrome only here:
   Safari and Firefox weren't run; the features used (`light-dark()`, exclusive `<details>`,
