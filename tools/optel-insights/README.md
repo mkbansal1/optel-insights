@@ -576,9 +576,9 @@ Each feature was tested in a browser (desktop and phone) with:
 
 - the real open data of emigrationbrewing.com (through the Web Worker);
 - simulated data built from real cases: a large site (~640,000 views, ~440 findings: grouping,
-  paging, leverage, sticky headers), H&M-shaped pages (products, listings, landing pages, `/en/` and
+  paging, leverage, sticky headers), retail-shaped pages (products, listings, landing pages, `/en/` and
   `/ar/`, iPhone / Android / desktop: segments, comparison, page-type rules) and the error wordings
-  seen on World Bank and H&M (clustering, explanations, the popup);
+  seen on large real sites (clustering, explanations, the popup);
 - a hand-calculated example for the fix leverage;
 - block health: planted data (a hero holding slow loading, a carousel causing the layout shift on 3
   pages, a cards block throwing an error, a teaser with dead clicks) in Node and in the app on
