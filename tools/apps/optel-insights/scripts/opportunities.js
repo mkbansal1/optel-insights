@@ -32,15 +32,6 @@ import { viewFacts } from './value.js';
 
 export const VERSION = '0.1.0';
 
-export const MODULES = {
-  'not-found': '404s',
-  files: 'Broken files',
-  blocks: 'Blocks and clicks',
-  speed: 'Speed',
-  redirects: 'Redirects',
-  errors: 'Errors',
-};
-
 // everything the modules find in the data (nothing is read from the site)
 export function analyze(bundles, { host = '' } = {}) {
   const all = bundles.rumBundles || bundles;
@@ -274,45 +265,5 @@ export function codePrompt(report, o) {
     '4. Open a pull request with the change and how you checked it.',
     'If the code isn\'t in this repository (an inline script authored in a page, or a third-party script), say so and where it should be fixed instead.',
   );
-  return lines.join('\n');
-}
-
-const PRIORITY = { high: 'High', medium: 'Medium', low: 'Low' };
-
-// the whole result as Markdown: for people and assistants
-// `intro`: Markdown after the first paragraph (the executive summary, from summary.js)
-export function reportMarkdown(report, { intro = '' } = {}) {
-  const p = report.profile;
-  const lines = [
-    `# OpTel Insights: ${report.host}`,
-    '',
-    `Operational Telemetry data ${p.from} to ${p.to}: ~${Math.round(p.views).toLocaleString('en')} views (${p.samples} samples), ${p.pages} pages.`,
-    '',
-    ...(intro ? [intro.trimEnd(), ''] : []),
-    '## Top opportunities',
-    '',
-    '| # | Priority | Area | Opportunity | Fix |',
-    '| ---: | --- | --- | --- | --- |',
-  ];
-  report.opportunities.slice(0, 25).forEach((o, i) => {
-    lines.push(`| ${i + 1} | ${PRIORITY[o.priority]} | ${MODULES[o.module]} | ${o.title.replace(/\|/g, '\\|')}. ${o.detail.replace(/\|/g, '\\|')} | ${o.fix.replace(/\|/g, '\\|')} |`);
-  });
-  const lev = report.leverage;
-  if (lev && lev.picks.length) {
-    const n = (lev.picks.findIndex((x) => x.cumulative >= 0.7) + 1) || lev.picks.length;
-    lines.push('', '## Fix these first', '', `${n} ${n === 1 ? 'fix removes' : 'fixes remove'} ${Math.round(lev.picks[n - 1].cumulative * 100)}% of the impact across ~${Math.round(lev.affectedViews).toLocaleString('en')} affected page views:`, '');
-    lev.picks.slice(0, Math.max(n, 5)).forEach((x, i) => lines.push(`${i + 1}. ${report.opportunities[x.index].title} (+${Math.round(x.gain * 100)}%)`));
-  }
-  const sick = (report.blockHealth || []).filter((k) => k.issues.length).slice(0, 8);
-  if (sick.length) {
-    lines.push('', '## Block health (fixed once in blocks/<name>/)', '');
-    sick.forEach((k) => lines.push(`- **${k.block}** (${k.pages} ${k.pages === 1 ? 'page' : 'pages'}): ${k.issues.map((x) => x.text).join('; ')}`));
-  }
-  const s = report.speed.site;
-  lines.push('', '## Speed (p75, all pages)', '');
-  ['lcp', 'cls', 'inp', 'ttfb'].forEach((k) => {
-    if (s[k]) lines.push(`- ${k.toUpperCase()}: ${k === 'cls' ? s[k].p75.toFixed(2) : `${Math.round(s[k].p75)} ms`} (${s[k].rating}, ${Math.round(s[k].good * 100)}% good)${s[k].element ? `, mostly ${s[k].element}` : ''}`);
-  });
-  lines.push('', `<sub>OpTel Insights v${report.version}, ${report.createdAt.slice(0, 10)}</sub>`, '');
   return lines.join('\n');
 }

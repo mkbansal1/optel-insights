@@ -24,7 +24,7 @@ import { priorityOf } from './optel.js';
 import { METRICS, format } from './speed.js';
 import { leverage, isCode } from './opportunities.js';
 import { blockOf, blockOfScript } from './block-health.js';
-import { nameOf, blockWords } from './summary.js';
+import { nameOf, blockWords } from './names.js';
 
 // the areas of the impact bar, in its order, with the finding types in each
 export const AREAS = {

@@ -14,8 +14,9 @@ project that serves the app. The app is in `tools/apps/optel-insights/`, laid ou
 [adobe-rnd/aem-apps](https://github.com/adobe-rnd/aem-apps) (entry `optel-insights.html`, licence
 headers, its own short `README.md` for users and the Marketplace), so it could also be proposed
 there. This folder (`tools/optel-insights/`, not served) keeps what doesn't ship with the app: this
-developer README, the command line (`cli.mjs`, which imports the app's modules) and the Coworker
-skill. See [Hosting](#hosting).
+developer README and the Coworker skill. The design notes for agents and future work (decisions,
+business rules, way of working) are in [NOTES.md](../apps/optel-insights/NOTES.md). See
+[Hosting](#hosting).
 
 The app is styled like the Experience Workspace apps (e.g. the Importer): Adobe Clean (loaded from
 da.live), Spectrum 2 colours, light and dark.
@@ -32,7 +33,6 @@ bar shows where the impact is and filters the list.
 - [If you fix this: the value of a fix](#if-you-fix-this-the-value-of-a-fix)
 - [Fix leverage, root causes and segments](#fix-leverage-root-causes-and-segments)
 - [Block health](#block-health)
-- [In short (command line)](#in-short-command-line)
 - [Code or content: who fixes it](#code-or-content-who-fixes-it)
 - [How it works](#how-it-works)
 - [Ranking and priority](#ranking-and-priority)
@@ -167,9 +167,8 @@ bar shows where the impact is and filters the list.
   block, the insight names it, says on how many other pages the same block does it ("one fix in
   blocks/carousel/ helps them all"), offers the block's fix prompt, and its popup lists those other
   pages; **each
-  missing page is its own insight** ("Visitors hit a missing page: /old-pricing", then "/old-pricing
-  is missing: redirect it to /pricing" once matched; scanners' probes such as /wp-login.php are
-  never findings); **each page reached through redirects is its own insight** ("Visitors reach
+  missing page is its own insight** ("Visitors hit a missing page, /old-pricing"; scanners' probes
+  such as /wp-login.php are never findings); **each page reached through redirects is its own insight** ("Visitors reach
   /about through 2 redirects (640 ms)"; its popup: the hops, time and share of the page's views
   redirected, where those visitors came from and the likely cause: links on this site, search
   engines, another site, direct); **each broken file (file and status) is its own insight** ("A
@@ -314,13 +313,12 @@ verification were left for later.
 
 ## Fix leverage, root causes and segments
 
-- **Fix leverage** (the "N fixes remove X% of the impact" over What to fix, and its order): the fewest fixes that remove the most impact, e.g.
-  "3 fixes remove 77% of the impact across ~3,400 affected page views". Every finding keeps the page
+- **Fix leverage** (the order of What to fix within a priority): the fewest fixes that remove the
+  most impact (the "N fixes remove X% of the impact" line above the list was removed, Dec 2026).
+  Every finding keeps the page
   views it affects; a view's impact is the severity of its worst issue, so a view with several issues
   counts once, and fixing its worst issue lowers it to the next one. Fixes are picked greedily (each
-  step the one that removes the most impact left); each shows what it adds and the running total,
-  as a meter; a click opens the fix in the list. When no handful of fixes removes most of the
-  impact, the card says it's spread over many smaller issues.
+  step the one that removes the most impact left).
 - **Error clustering:** the same root cause in different words is one finding. Browser wordings
   are normalized (Safari "Can't find variable: x" = Chrome "x is not defined"; "null is not an
   object (evaluating 'a.b')" = "Cannot read properties of null (reading 'b')" = Firefox "a is null";
@@ -328,7 +326,7 @@ verification were left for later.
   missing global (a library not loaded) anywhere is one problem; otherwise the same normalized
   message in the same file or inline script. Page views are counted once per cluster; titles name
   the file ("… (3 variants) in quick-view.js"); the popup lists the variants.
-- **Segments:** the **All visitors ▾** menu filters the whole briefing by **device** (iPhone / iPad,
+- **Segments:** the **Visitors** group of the filters panel filters the whole briefing by **device** (iPhone / iPad,
   Android, Mac, Windows, Linux), **page type** and **locale** (the first path segment such as
   `/en/`, or the page's language), with view counts; **Show all** resets. A segment change
   re-analyses without reloading.
@@ -367,31 +365,7 @@ which starts at the block (".carousel .carousel-slide img" → carousel; ".block
 script's block from its path.
 
 In the briefing, each page's speed insight names its block and how many other pages the same block
-affects, with the block's fix prompt; the command line's In short says ("The carousel block is behind 100% of
-the layout shift problems on 3 pages: one fix in blocks/carousel/, for a developer", at 30% or more,
-or a JavaScript error in its code); the Markdown lists the blocks with
-problems.
-
-## In short (command line)
-
-The app's briefing replaced its In short card; the command line still prints these up to three
-plain-language lines and opens its Markdown with them, **built only from the
-numbers** (`summary.js`: no AI service, nothing sent anywhere, the same result every time). Each
-line has a dot (green good, orange needs work, red poor or worse, grey a note) and, where there is
-one, a button to the detail.
-
-1. **Speed:** Core Web Vitals at p75, the worst first ("Loading is poor: 4.3 s at the 75th
-   percentile (good is under 2.5 s), with 60% of readings good"), or "Core Web Vitals are good: …";
-   too few readings says so.
-2. **Fix first:** from the fix leverage ("2 fixes remove 82% of the impact: slow loading on
-   /products/a and the missing page /old. For a developer and an author (redirects
-   sheet)"), or the biggest issue when there is no leverage.
-3. **Thin data:** under 100 samples, "treat these as hints, or pick a longer period".
-
-With a segment shown, the first line says which. Findings are named shortly ("the missing page
-/old", "slow loading on /products", "the broken file /null"); who fixes them follows the code /
-content split below. The same lines open the command line's Markdown (`<host>.md`), and the command line
-prints them.
+affects, with the block's fix prompt.
 
 ## Code or content: who fixes it
 
@@ -453,7 +427,7 @@ there. Scanners probing for weaknesses (`/wp-login.php`, `.env`, …) are never 
 
 **Nothing is read from the site** (Dec 2026, the portal owner's decision): the earlier matching
 against the site's `query-index.json`, `sitemap.xml` and redirects sheet (`redirects.json`) was
-removed, with the command line's `--urls` and `--pages-from` and its redirects CSV. Why: a matched
+removed. Why: a matched
 destination is a guess; Operational Telemetry also runs on sites without those files (not only
 Edge Delivery sites); and a browser can't read another site's files (no CORS), so it only worked
 when the app was installed in the analysed site's own project. A published redirect is applied
@@ -481,18 +455,9 @@ the clipboard to the frame, the copy buttons fall back to the old copy command, 
 selected to copy by hand.
 
 The app has no download or copy-the-whole-result buttons (removed at the portal owner's request,
-Dec 2026): each finding has its own Ask Coworker or coding-agent prompt, and the command line
-writes the whole result as JSON and Markdown.
-
-**Command line** (Node 18+, nothing to install):
-
-```sh
-OPTEL_DOMAIN_KEY=… node tools/optel-insights/cli.mjs https://www.example.com --days 30
-node tools/optel-insights/cli.mjs https://emigrationbrewing.com --open
-```
-
-Options: `--domain` (as Operational Telemetry records it, if it differs), `--optel-file <file>`,
-`--days <n>`, `--out <folder>`. Writes `<host>.json` and `<host>.md` and prints the top findings.
+Dec 2026): each finding has its own Ask Coworker or coding-agent prompt. The command line
+(`cli.mjs`: the whole result as JSON and Markdown, with an In short summary) was removed in Dec
+2026, at the portal owner's request: the app is the only way to run it.
 
 ## Files
 
@@ -501,19 +466,18 @@ Options: `--domain` (as Operational Telemetry records it, if it differs), `--opt
 | `../apps/optel-insights/optel-insights.html`, `.js`, `.css`, `icon.svg`, `README.md` | The Experience Workspace app (on Experience Workspace's shared nx2 styles), its icon and its user README. The page's own script, `optel-insights.js`, stays next to the page; the modules below are in its `scripts/` folder (`../apps/optel-insights/scripts/`). |
 | `engine.js`, `worker.js` | Loads the data once, tags segments, analyses any segment; in a Web Worker. |
 | `optel.js` | Loading the Operational Telemetry bundles; shared helpers (page views, devices, percentiles, priority). |
-| `segments.js` | Device, page type (rules) and locale of each page view; segment counts and comparison. |
+| `segments.js` | Device, page type (rules) and locale of each page view; segment counts. |
 | `not-found.js` | 404s from the telemetry (views, days, where visitors came from, links on the site, the Coworker prompt); broken files (types, statuses, advice, priority). |
 | `speed.js` | Core Web Vitals by page and device, the element behind them, fixes. |
 | `reliability.js` | Redirect hops and cost; JavaScript errors in variants and clusters. |
 | `errors.js` | Error locations, explanations, browser names, message normalization and clustering. |
 | `blocks.js` | Block reach and clicks per page, links, dead clicks (counted in visits: three clicks by one visitor are one visit; an element needs 3 visits to be a finding), block types. |
-| `opportunities.js` | Runs the modules; ranks the findings; fix leverage; prompts (Coworker and coding agent); Markdown. |
+| `opportunities.js` | Runs the modules; ranks the findings; fix leverage; prompts (Coworker and coding agent). |
 | `block-health.js` | Block health: per block across pages, its share of slow loading, layout shift and slow interactions, errors from its code, dead clicks; the coding-agent prompt. |
 | `detail.js` | What an insight's popup shows: where, cause, browsers, views per day, the table for its type, the pages. |
 | `value.js` | If you fix this: the measured gains of a fix (visits, time saved, share of fast visits) and the engagement estimate; the same per impact area and overall for the gains panel; the per-view records it reads. |
 | `insights.js` | The briefing: findings grouped into root causes (insights) with plain titles, why, owner, next step and action; the site summary's numbers, the leverage over insights. |
-| `summary.js` | The executive summary (In short): plain-language lines from the numbers, with their actions; Markdown. |
-| `cli.mjs` | The command line (not served: `.hlxignore`). |
+| `names.js` | Findings in words for titles and sentences ("the missing page /old", "the signup form in the footer"). |
 | `SKILL.md` | The Coworker / assistant skill. |
 
 ## Limits
@@ -526,7 +490,7 @@ Options: `--domain` (as Operational Telemetry records it, if it differs), `--opt
 - **No page types in Operational Telemetry:** they come from address rules, which may need editing per site.
 - **Nothing personal is recorded:** no form values, user ids or full browser details, so there is
   no retention or journey across visits, and no revenue.
-- **The domain key** is needed (typed in the tool, never stored by it except in the address).
+- **The domain key** is needed (typed in the tool, never stored, never in the address).
 
 ## Popup review (Dec 2026)
 
@@ -576,9 +540,9 @@ Each feature was tested in a browser (desktop and phone) with:
 
 - the real open data of emigrationbrewing.com (through the Web Worker);
 - simulated data built from real cases: a large site (~640,000 views, ~440 findings: grouping,
-  paging, leverage, sticky headers), H&M-shaped pages (products, listings, landing pages, `/en/` and
+  paging, leverage, sticky headers), retail-shaped pages (products, listings, landing pages, `/en/` and
   `/ar/`, iPhone / Android / desktop: segments, comparison, page-type rules) and the error wordings
-  seen on World Bank and H&M (clustering, explanations, the popup);
+  seen on large real sites (clustering, explanations, the popup);
 - a hand-calculated example for the fix leverage;
 - block health: planted data (a hero holding slow loading, a carousel causing the layout shift on 3
   pages, a cards block throwing an error, a teaser with dead clicks) in Node and in the app on
@@ -588,13 +552,9 @@ Each feature was tested in a browser (desktop and phone) with:
   panel and its actions (copy prompt, Coworker, error details),
   the impact bar and its filter, one insight and popup per missing page (faked live pages, the
   sheet row copied, probes left out), every type's popup, the segment menu, the folded form; the open data (every insight's panel);
-- the executive summary: planted data (poor loading on Android, regressions, a fix) in the app on
-  desktop and phone, its buttons (open a finding, a tab, a segment); the open data (good vitals,
-  thin data) in the app and on the command line;
 - the value of a fix: planted data (a slow home page whose slow visits click 20% against 60%, an
   error, a failing file, a redirect) in Node and in every popup on desktop and phone; the open data
   (thin data: "Not enough data to estimate" on every insight);
-- the command line on the open data;
 - production readiness (Dec 2026): every form and data error (empty fields, not a domain, a wrong
   key, an unknown domain, an aem.page address) and where the focus goes; the form with
   Experience Workspace's components blocked (the plain fields); axe-core (WCAG 2.1 AA and best
@@ -622,8 +582,8 @@ From the review with the team (P0 first):
 3. **Done (Phase 3, part 1): block health:** per EDS block across pages, its share of slow loading,
    layout shift and slow interactions, errors from its code and dead clicks, with a fix prompt per
    block. Done: the block named on each page's speed insight, with its prompt.
-4. **Phase 4, AI-native layer:** **done: an executive summary built from the numbers (In short)**;
-   next an AI-written one, once an LLM service is chosen; root-cause narratives; a fix planner (export to Jira or GitHub
+4. **Phase 4, AI-native layer:** an executive summary built from the numbers (In short) was built,
+   then removed with the command line (Dec 2026); next an AI-written one, once an LLM service is chosen; root-cause narratives; a fix planner (export to Jira or GitHub
    Issues); reproduction steps and Playwright tests in the code prompts; the analysis exposed as a
    skill and MCP tools so assistants answer with real numbers.
 5. **Done (Dec 2026): the briefing redesign:** health strip, insights (root causes, plain language,
