@@ -1,0 +1,268 @@
+/*
+ * Copyright 2026 Adobe Systems Incorporated
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/* The Notices app and the editor panel, on Experience Workspace's shared styles (nx2). Light only,
+   as Experience Workspace. */
+:root { color-scheme: light; }
+
+body {
+  margin: 0;
+  color: var(--s2-gray-900);
+  font-family: var(--s2-font-family);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+code {
+  font-family: var(--s2-fixed-family, ui-monospace, monospace);
+  font-size: 0.92em;
+}
+
+.nt-app {
+  max-width: 1040px;
+  margin: 40px auto 96px;
+  padding: 0 24px;
+}
+
+.nt-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.nt-head h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.nt-site {
+  margin: 2px 0 0;
+  color: var(--s2-gray-700);
+}
+
+.nt-app a:not(.nt-btn) { color: var(--s2-blue-1000); }
+
+.nt-intro {
+  max-width: 720px;
+  margin: 12px 0 24px;
+}
+
+.nt-status {
+  margin: 0 0 16px;
+  color: var(--s2-gray-800);
+}
+
+.nt-status[hidden] { display: none; }
+
+.nt-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 5px 14px;
+  border: 2px solid var(--s2-gray-200);
+  border-radius: 16px;
+  background: var(--s2-gray-200);
+  color: var(--s2-gray-900);
+  font: 700 14px/18px var(--s2-font-family);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nt-btn:hover {
+  border-color: var(--s2-gray-300);
+  background: var(--s2-gray-300);
+}
+
+.nt-btn-accent {
+  border-color: var(--s2-blue-900);
+  background: var(--s2-blue-900);
+  color: #fff;
+}
+
+.nt-btn-accent:hover {
+  border-color: var(--s2-blue-1000);
+  background: var(--s2-blue-1000);
+}
+
+.nt-btn:focus-visible {
+  outline: 2px solid var(--s2-blue-900);
+  outline-offset: 2px;
+}
+
+.nt-app h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.nt-count {
+  color: var(--s2-gray-700);
+  font-weight: 400;
+}
+
+.nt-check,
+.nt-group,
+.nt-missing {
+  margin-bottom: 28px;
+  padding: 20px;
+  border: 1px solid var(--s2-gray-300);
+  border-radius: 14px;
+}
+
+.nt-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.nt-path {
+  width: 260px;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 2px solid var(--s2-gray-200);
+  border-radius: 8px;
+  background: var(--s2-gray-50);
+  font: 14px var(--s2-font-family);
+}
+
+.nt-path:focus-visible {
+  outline: 2px solid var(--s2-blue-900);
+  outline-offset: 2px;
+}
+
+.nt-hint {
+  color: var(--s2-gray-700);
+  font-weight: 400;
+}
+
+.nt-preview { padding: 12px 0 0; }
+
+.nt-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nt-card { border-radius: 10px 10px 0 0; }
+
+.nt-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--s2-gray-200);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  color: var(--s2-gray-700);
+  font-size: 13px;
+}
+
+.nt-id {
+  margin-left: auto;
+  font-family: var(--s2-fixed-family, ui-monospace, monospace);
+}
+
+.nt-ended summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.nt-ended summary h2 {
+  display: inline;
+  margin: 0;
+}
+
+.nt-ended summary::before {
+  content: "▸ ";
+  color: var(--s2-gray-700);
+}
+
+.nt-ended[open] summary::before { content: "▾ "; }
+.nt-ended[open] .nt-list { margin-top: 12px; }
+
+.nt-columns {
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+}
+
+.nt-columns th,
+.nt-columns td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--s2-gray-200);
+  text-align: left;
+  vertical-align: top;
+}
+
+.nt-columns th {
+  color: var(--s2-gray-700);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.nt-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* the editor panel: narrow, inside Experience Workspace's side panel */
+.nt-panel {
+  padding: 12px;
+}
+
+.nt-panel .notices { padding: 0; }
+.nt-panel .notice { grid-template-columns: minmax(0, 1fr) auto; }
+.nt-panel .notice-badge { grid-column: 1 / -1; }
+
+.nt-panel-foot {
+  margin: 12px 0 0;
+  color: var(--s2-gray-700);
+  font-size: 13px;
+}
+
+.nt-panel-foot a,
+.nt-link {
+  color: var(--s2-blue-1000);
+}
+
+.nt-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (width < 600px) {
+  .nt-app {
+    margin-top: 24px;
+    padding: 0 16px;
+  }
+
+  .nt-id { margin-left: 0; }
+}

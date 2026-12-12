@@ -1,0 +1,85 @@
+<!--
+ Copyright 2026 Adobe Systems Incorporated
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Notices</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<!-- Experience Workspace's shared styles (nx2), then the notices' own -->
+<link rel="stylesheet" href="https://da.live/nx2/styles/styles.css">
+<link rel="stylesheet" href="notices.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main class="nt-app">
+  <header class="nt-head">
+    <div>
+      <h1>Notices</h1>
+      <p class="nt-site"></p>
+    </div>
+    <a class="nt-btn nt-btn-accent nt-edit" href="https://da.live/" target="_blank" rel="noopener" hidden>Edit the notices sheet</a>
+  </header>
+  <p class="nt-intro">Messages from this site's admins to its editors: build plans, outages, next steps, greetings. Editors see them in the <strong>Notices</strong> panel of the editor, for the page they're on.</p>
+
+  <p class="nt-status" role="status">Loading the notices…</p>
+
+  <section class="nt-check" aria-labelledby="nt-check-title" hidden>
+    <h2 id="nt-check-title">What editors see</h2>
+    <label class="nt-check-row">On <input type="text" class="nt-path" value="/" spellcheck="false" aria-describedby="nt-check-hint"> <span id="nt-check-hint" class="nt-hint">a page or folder of the site, e.g. /products/widget</span></label>
+    <section class="notices nt-preview" aria-label="Notices editors see there"></section>
+  </section>
+
+  <section class="nt-group" data-group="live" hidden>
+    <h2>Live now <span class="nt-count"></span></h2>
+    <ul class="nt-list"></ul>
+  </section>
+  <section class="nt-group" data-group="upcoming" hidden>
+    <h2>Coming up <span class="nt-count"></span></h2>
+    <ul class="nt-list"></ul>
+  </section>
+  <details class="nt-group nt-ended" data-group="ended" hidden>
+    <summary><h2>Ended <span class="nt-count"></span></h2></summary>
+    <ul class="nt-list"></ul>
+  </details>
+
+  <section class="nt-missing" hidden>
+    <h2>No notices sheet yet</h2>
+    <p>Notices live in one sheet in this site's content, <code>/.da/notices</code> (not published), with these columns:</p>
+    <table class="nt-columns">
+      <thead><tr><th>Column</th><th>What to put in it</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td>A short unique name, e.g. <code>maintenance-dec-19</code> (a dismissed notice stays away by its id)</td></tr>
+        <tr><td><code>type</code></td><td><code>outage</code>, <code>plan</code>, <code>next-step</code>, <code>info</code> or <code>greeting</code></td></tr>
+        <tr><td><code>title</code>, <code>message</code></td><td>The notice, in a line or two</td></tr>
+        <tr><td><code>link</code>, <code>link-text</code></td><td>Optional: an https link and its words</td></tr>
+        <tr><td><code>scope</code></td><td><code>/</code> the whole site, <code>/products/*</code> a folder and everything in it, <code>/products/widget</code> one page</td></tr>
+        <tr><td><code>start</code>, <code>end</code></td><td>Dates (2026-12-19), both included; empty for no limit</td></tr>
+        <tr><td><code>dismissible</code></td><td><code>yes</code> or <code>no</code> (an outage editors must keep seeing)</td></tr>
+      </tbody>
+    </table>
+    <ol class="nt-steps">
+      <li>In Experience Workspace, open the site's <a class="nt-new-sheet" href="https://da.live/" target="_blank" rel="noopener"><code>.da</code> folder</a> and create a sheet named <code>notices</code>.</li>
+      <li><button type="button" class="nt-btn" data-copy-rows>Copy example rows</button> and paste them into the sheet's first cell; edit or add rows.</li>
+      <li>Come back and <button type="button" class="nt-btn" data-reload>Reload</button>.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

@@ -22,6 +22,7 @@ Type the site's live domain, its domain key (the same one you use in
 | --- | --- |
 | [`tools/apps/optel-insights`](tools/apps/optel-insights/README.md) | The app (no build step, no dependencies): what users read is in its README; the design notes (decisions, history, what's open) in [`NOTES.md`](tools/apps/optel-insights/NOTES.md). |
 | [`tools/optel-insights`](tools/optel-insights/README.md) | The developer documentation and the Coworker skill (`SKILL.md`). Not served. |
+| [`tools/apps/notices`](tools/apps/notices/README.md) | A second app, **Notices**: messages from a site's admins to its editors in Experience Workspace (an app and an editor panel, from one sheet). Notes in [`NOTES.md`](tools/apps/notices/NOTES.md). |
 
 The rest is the [AEM boilerplate](https://github.com/adobe/aem-boilerplate) that serves the app.
 
