@@ -1,0 +1,196 @@
+/* Notices for editors (prototype): the bar at the top of the workspace and the sign-in dialog, on
+   Experience Workspace's Spectrum 2 tokens. Light only, as Experience Workspace. */
+.notices {
+  --notice-ink: var(--s2-gray-800);
+  --notice-bg: var(--s2-gray-75);
+  --notice-line: var(--s2-gray-300);
+  --notice-accent: var(--s2-gray-700);
+
+  padding: 12px 24px 0;
+}
+
+.notices-list {
+  display: grid;
+  gap: 8px;
+}
+
+.notice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid var(--notice-line);
+  border-left: 4px solid var(--notice-accent);
+  border-radius: 10px;
+  background: var(--notice-bg);
+  color: var(--notice-ink);
+  font-size: 14px;
+  line-height: 20px;
+  transition: opacity 0.18s, transform 0.18s;
+}
+
+.notice.is-leaving {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.notice-outage {
+  --notice-bg: var(--s2-red-100);
+  --notice-line: var(--s2-red-200);
+  --notice-accent: var(--s2-red-900);
+  --notice-badge: var(--s2-red-1100);
+}
+
+.notice-plan {
+  --notice-bg: var(--s2-indigo-100);
+  --notice-line: var(--s2-indigo-200);
+  --notice-accent: var(--s2-indigo-900);
+  --notice-badge: var(--s2-indigo-1100);
+}
+
+.notice-next-step {
+  --notice-bg: var(--s2-green-100);
+  --notice-line: var(--s2-green-200);
+  --notice-accent: var(--s2-green-900);
+  --notice-badge: var(--s2-green-1100);
+}
+
+.notice-info {
+  --notice-bg: var(--s2-blue-100);
+  --notice-line: var(--s2-blue-200);
+  --notice-accent: var(--s2-blue-900);
+  --notice-badge: var(--s2-blue-1100);
+}
+
+.notice-greeting {
+  --notice-bg: var(--s2-fuchsia-100, rgb(254 247 255));
+  --notice-line: var(--s2-fuchsia-200, rgb(253 236 255));
+  --notice-accent: var(--s2-fuchsia-900, rgb(205 58 206));
+  --notice-badge: var(--s2-fuchsia-1100, rgb(156 40 157));
+}
+
+.notice-badge {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding-top: 1px;
+  color: var(--notice-badge, var(--s2-gray-800));
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.notice-icon { flex: none; }
+
+.notice-text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.notice-title { font-weight: 700; }
+.notice-message { color: var(--s2-gray-800); }
+
+.notice-link {
+  color: var(--s2-blue-1000);
+  font-weight: 700;
+}
+
+.notice-scope {
+  padding: 0 8px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 70%);
+  color: var(--s2-gray-700);
+  font-size: 12px;
+}
+
+.notice-close {
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px 0 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--s2-gray-700);
+  font-size: 20px;
+  line-height: 28px;
+  cursor: pointer;
+}
+
+.notice-close:hover { background: rgb(0 0 0 / 6%); }
+
+
+.notices-more {
+  margin-top: 6px;
+  padding: 2px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--s2-blue-1000);
+  font: 700 13px var(--s2-font-family);
+  cursor: pointer;
+}
+
+.notice-close:focus-visible,
+.notices-more:focus-visible,
+.notice-link:focus-visible {
+  outline: 2px solid var(--s2-blue-900);
+  outline-offset: 2px;
+}
+
+/* the sign-in dialog */
+.notices-dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 24%);
+  color: var(--s2-gray-900);
+  font-family: var(--s2-font-family);
+}
+
+.notices-dialog::backdrop { background: rgb(0 0 0 / 40%); }
+
+.notices-dialog-head {
+  padding: 20px 24px 8px;
+}
+
+.notices-dialog-head h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.notices-dialog-head p {
+  margin: 4px 0 0;
+  color: var(--s2-gray-700);
+  font-size: 14px;
+}
+
+.notices-dialog-body {
+  display: grid;
+  gap: 8px;
+  max-height: 60vh;
+  padding: 8px 24px;
+  overflow: auto;
+}
+
+.notices-dialog-body .notice { grid-template-columns: auto minmax(0, 1fr); }
+.notices-dialog-body .notice-text { display: grid; }
+
+.notices-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 24px 20px;
+}
+
+@media (width < 600px) {
+  .notices { padding: 8px 12px 0; }
+  .notice { grid-template-columns: minmax(0, 1fr) auto; }
+  .notice-badge { grid-column: 1 / -1; }
+}

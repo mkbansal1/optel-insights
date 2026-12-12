@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Notices for editors · prototype</title>
+<link rel="stylesheet" href="https://da.live/nx2/styles/styles.css">
+<link rel="stylesheet" href="notices.css">
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+  <!-- a stand-in for Experience Workspace's shell: the top bar, the side nav and the main area -->
+  <header class="ew-top">
+    <a class="ew-logo" href="#/acme/website"><span class="ew-logo-mark" aria-hidden="true">A</span>Experience Workspace</a>
+    <nav class="ew-crumbs" aria-label="Location"></nav>
+    <span class="ew-user" hidden><span class="ew-avatar" aria-hidden="true">JD</span><button type="button" class="ew-link" data-signout>Sign out</button></span>
+  </header>
+  <div class="ew-body">
+    <nav class="ew-side" aria-label="Workspace">
+      <a class="ew-side-item is-on" href="#/acme/website" title="Browse"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M1.5 4.5h5l1.5 1.5h6.5v7.5h-13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Browse</span></a>
+      <span class="ew-side-item" title="Apps"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Apps</span></span>
+    </nav>
+    <main class="ew-main">
+      <!-- the notices bar: what this prototype adds to Experience Workspace -->
+      <section class="notices" aria-label="Notices" hidden></section>
+      <div class="ew-view"></div>
+    </main>
+  </div>
+
+  <dialog class="notices-dialog"></dialog>
+
+  <!-- prototype controls: not part of the feature -->
+  <aside class="proto" aria-label="Prototype controls">
+    <strong>Prototype</strong>
+    <label>Today is <input type="date" class="proto-date"></label>
+    <button type="button" class="ew-link" data-reset>Show dismissed notices again</button>
+    <a class="ew-link" href="notices.json" target="_blank">The notices sheet</a>
+  </aside>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  ":type": "sheet",
+  "total": 6,
+  "offset": 0,
+  "limit": 6,
+  "data": [
+    {
+      "id": "maintenance-2026-12-19",
+      "type": "outage",
+      "title": "Planned maintenance on Sat 19 Dec, 22:00–24:00 UTC",
+      "message": "Publishing is paused during the window. Edits are saved and can be published afterwards.",
+      "link": "",
+      "link-text": "",
+      "scope": "/",
+      "start": "2026-12-10",
+      "end": "2026-12-20",
+      "dismissible": "no"
+    },
+    {
+      "id": "build-plan-holiday",
+      "type": "plan",
+      "title": "The holiday campaign goes live on Tue 15 Dec",
+      "message": "Content freeze for /campaigns from Mon 14 Dec, 18:00. Ask the web team for late changes.",
+      "link": "https://www.aem.live/docs/",
+      "link-text": "See the plan",
+      "scope": "/",
+      "start": "2026-12-01",
+      "end": "2026-12-15",
+      "dismissible": "yes"
+    },
+    {
+      "id": "products-alt-text",
+      "type": "next-step",
+      "title": "Add alt text to the new product images",
+      "message": "12 product pages still have images without alt text. Please finish them by Fri 18 Dec.",
+      "link": "",
+      "link-text": "",
+      "scope": "/products/*",
+      "start": "2026-12-08",
+      "end": "2026-12-18",
+      "dismissible": "yes"
+    },
+    {
+      "id": "widget-translation",
+      "type": "info",
+      "title": "This page is being translated",
+      "message": "Changes made here after Wed 16 Dec won't be in the translations. Check with the localization team first.",
+      "link": "",
+      "link-text": "",
+      "scope": "/products/widget",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "dismissible": "yes"
+    },
+    {
+      "id": "greetings-2026",
+      "type": "greeting",
+      "title": "Happy holidays from the web team!",
+      "message": "Thank you for a great year of publishing. See you in January.",
+      "link": "",
+      "link-text": "",
+      "scope": "/",
+      "start": "2026-12-20",
+      "end": "2026-12-27",
+      "dismissible": "yes"
+    },
+    {
+      "id": "new-year-kickoff",
+      "type": "plan",
+      "title": "2027 content kickoff on Mon 4 Jan",
+      "message": "Bring your Q1 page ideas: we plan the first sprint together.",
+      "link": "",
+      "link-text": "",
+      "scope": "/",
+      "start": "2026-12-28",
+      "end": "2027-01-04",
+      "dismissible": "yes"
+    }
+  ]
+}
