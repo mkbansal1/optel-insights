@@ -56,7 +56,7 @@ code {
   color: var(--s2-gray-700);
 }
 
-.nt-app a:not(.nt-btn) { color: var(--s2-blue-1000); }
+.nt-new-sheet { color: var(--s2-blue-1000); }
 
 .nt-intro {
   max-width: 720px;
