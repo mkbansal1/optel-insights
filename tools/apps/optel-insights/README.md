@@ -8,6 +8,13 @@ visitors, what to fix first, and what each fix is worth.
 
 ![OpTel Insights: the site's key numbers, the share of visits with a problem, what fixing them is worth, and where fixing helps most](screenshots/2-overview.png)
 
+## Watch the demo
+
+A 2½-minute walkthrough: from what OpTel Explorer shows today to a ranked list of fixes, what each
+is worth, and the prompt that fixes it.
+
+[![OpTel Insights demo video, 2 minutes 33 seconds: watch it](screenshots/video-poster.png)](https://main--optel-insights--mkbansal1.aem.live/tools/apps/optel-insights/screenshots/OpTel-Insight-Recording.mp4)
+
 ## Open it
 
 In Experience Workspace: **https://da.live/app/mkbansal1/optel-insights/tools/apps/optel-insights/optel-insights**
